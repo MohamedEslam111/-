@@ -279,26 +279,8 @@
     background-image: radial-gradient(circle at 20% 30%, #cfd9e6 0%, transparent 40%),
                        radial-gradient(circle at 70% 15%, #cfd9e6 0%, transparent 35%),
                        radial-gradient(circle at 45% 50%, #cfd9e6 0%, transparent 40%);
-    animation: driftClouds 60s linear infinite;
   }
-  @keyframes driftClouds{0%{transform:translateX(-3%);}50%{transform:translateX(3%);}100%{transform:translateX(-3%);}}
 
-  /* ---------- crescent moon ---------- */
-  .moon{
-    position:absolute; top:6%; left:12%; width:min(15vw,86px); height:min(15vw,86px);
-    border-radius:50%;
-    background:radial-gradient(circle at 42% 38%, #fff6e0 0%, var(--gold-light) 55%, var(--gold) 100%);
-    box-shadow:
-      0 0 18px 4px rgba(232,202,160,.55),
-      0 0 55px 16px rgba(201,162,75,.30),
-      0 0 100px 34px rgba(201,162,75,.14);
-    -webkit-mask-image: radial-gradient(circle at 68% 40%, transparent 0 42%, #000 43%);
-            mask-image: radial-gradient(circle at 68% 40%, transparent 0 42%, #000 43%);
-    animation: moonFloat 9s ease-in-out infinite, moonGlow 5s ease-in-out infinite;
-    z-index:1;
-  }
-  @keyframes moonFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
-  @keyframes moonGlow{0%,100%{filter:brightness(1);}50%{filter:brightness(1.18);}}
 
   /* ---------- twinkling star shapes (4-point sparkle) ---------- */
   .star-shape{
@@ -555,7 +537,6 @@
 
 <div class="sky">
   <div class="stars" id="stars"></div>
-  <div class="moon"></div>
   <div class="star-shapes" id="starShapes"></div>
   <div class="dust-wrap" id="dustWrap"></div>
   <div class="clouds"></div>
@@ -649,8 +630,8 @@
       <button class="share-btn" id="shareBtn" onclick="shareCaliph()">
         <span>⇧</span><span>مشاركة</span>
       </button>
-      <button class="reading-toggle" id="readingToggle" onclick="toggleReadingMode()">
-        <span>📖</span><span>وضع القراءة</span>
+      <button class="reading-toggle" id="readingToggle" onclick="toggleReadingMode()" title="وضع مريح للعين: خط أكبر وتباعد أوسع بين الأسطر">
+        <span>📖</span><span>وضع القراءة المريح للعين</span>
       </button>
       <button class="print-btn" onclick="window.print()">
         <span>🖨</span><span>طباعة / PDF</span>
@@ -1121,8 +1102,6 @@ function openCaliph(key){
     tocLink.onclick = ()=> jumpToSection(cardId);
     tocWrap.appendChild(tocLink);
   });
-  // open first card by default
-  setTimeout(()=>{ if(wrap.firstChild) wrap.firstChild.classList.add('open'); }, 60*d.sections.length + 100);
   window.scrollTo({top:0, behavior:'smooth'});
   setupScrollSpy();
 }
